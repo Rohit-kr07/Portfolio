@@ -11,6 +11,7 @@ export const portfolioData = {
     location: "Ranchi, Jharkhand, India",
     status: "Open for Full-Time Roles & Internships",
     experienceYears: "1+ Years Practical Experience",
+    avatar: "/profile.png",
   },
 
   careerObjective:

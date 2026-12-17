@@ -11,7 +11,6 @@ import {
   Check
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const About = () => {
   const { personal, careerObjective, skills } = portfolioData;
@@ -73,40 +72,38 @@ const About = () => {
         >
           {/* Left Column: Narrative & Objective */}
           <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-            <Interactive3DTiltCard maxTilt={6}>
-              <div
-                className="glass-panel"
+            <div
+              className="glass-panel glass-panel-hover"
+              style={{
+                padding: "32px",
+                borderLeft: "4px solid var(--accent-cyan)",
+              }}
+            >
+              <h3
                 style={{
-                  padding: "32px",
-                  borderLeft: "4px solid var(--accent-cyan)",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "20px",
+                  fontWeight: 700,
+                  marginBottom: "14px",
+                  color: "var(--text-primary)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
                 }}
               >
-                <h3
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "20px",
-                    fontWeight: 700,
-                    marginBottom: "14px",
-                    color: "var(--text-primary)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                  }}
-                >
-                  <Terminal size={20} color="var(--accent-cyan)" />
-                  Career Objective • {personal.name}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "16px",
-                    lineHeight: "1.75",
-                    color: "var(--text-secondary)",
-                  }}
-                >
-                  &ldquo;{careerObjective}&rdquo;
-                </p>
-              </div>
-            </Interactive3DTiltCard>
+                <Terminal size={20} color="var(--accent-cyan)" />
+                Career Objective • {personal.name}
+              </h3>
+              <p
+                style={{
+                  fontSize: "16px",
+                  lineHeight: "1.75",
+                  color: "var(--text-secondary)",
+                }}
+              >
+                &ldquo;{careerObjective}&rdquo;
+              </p>
+            </div>
 
             {/* Background Narrative */}
             <div className="glass-panel" style={{ padding: "32px" }}>
@@ -212,105 +209,102 @@ const About = () => {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {developmentPrinciples.map((item, index) => (
-                <Interactive3DTiltCard key={index} maxTilt={6}>
+                <div
+                  key={index}
+                  className="glass-panel glass-panel-hover"
+                  style={{
+                    padding: "24px",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "18px",
+                    height: "100%",
+                  }}
+                >
                   <div
-                    className="glass-panel"
                     style={{
-                      padding: "24px",
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "12px",
+                      background: "var(--bg-surface-elevated)",
+                      border: "1px solid var(--border-subtle)",
                       display: "flex",
-                      alignItems: "flex-start",
-                      gap: "18px",
-                      height: "100%",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
                     }}
                   >
-                    <div
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h4
                       style={{
-                        width: "48px",
-                        height: "48px",
-                        borderRadius: "12px",
-                        background: "var(--bg-surface-elevated)",
-                        border: "1px solid var(--border-subtle)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
+                        fontFamily: "var(--font-display)",
+                        fontSize: "17px",
+                        fontWeight: 700,
+                        color: "var(--text-primary)",
+                        marginBottom: "6px",
                       }}
                     >
-                      {item.icon}
-                    </div>
-                    <div>
-                      <h4
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "17px",
-                          fontWeight: 700,
-                          color: "var(--text-primary)",
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {item.title}
-                      </h4>
-                      <p
-                        style={{
-                          fontSize: "14px",
-                          lineHeight: "1.6",
-                          color: "var(--text-secondary)",
-                        }}
-                      >
-                        {item.desc}
-                      </p>
-                    </div>
+                      {item.title}
+                    </h4>
+                    <p
+                      style={{
+                        fontSize: "14px",
+                        lineHeight: "1.6",
+                        color: "var(--text-secondary)",
+                      }}
+                    >
+                      {item.desc}
+                    </p>
                   </div>
-                </Interactive3DTiltCard>
+                </div>
               ))}
             </div>
 
-            {/* Quick Facts Card with 3D Tilt */}
-            <Interactive3DTiltCard maxTilt={6}>
-              <div
-                className="glass-panel"
+            {/* Quick Facts Card */}
+            <div
+              className="glass-panel glass-panel-hover"
+              style={{
+                padding: "24px",
+                background: "var(--gradient-accent)",
+                border: "1px solid var(--border-glow)",
+              }}
+            >
+              <h4
                 style={{
-                  padding: "24px",
-                  background: "var(--gradient-accent)",
-                  border: "1px solid var(--border-glow)",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "16px",
+                  fontWeight: 700,
+                  color: "var(--text-primary)",
+                  marginBottom: "12px",
                 }}
               >
-                <h4
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "16px",
-                    fontWeight: 700,
-                    color: "var(--text-primary)",
-                    marginBottom: "12px",
-                  }}
-                >
-                  Quick Facts
-                </h4>
-                <ul
-                  style={{
-                    listStyle: "none",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "10px",
-                    fontSize: "14px",
-                    color: "var(--text-secondary)",
-                  }}
-                >
-                  <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <MapPin size={16} color="var(--accent-cyan)" />
-                    <span>Located in <strong>{personal.location}</strong> (Open to Relocation & Remote)</span>
-                  </li>
-                  <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <GraduationCap size={16} color="var(--accent-blue)" />
-                    <span>B.Tech CSE (2024–2027) & Diploma CSE with <strong>81.5%</strong></span>
-                  </li>
-                  <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <Server size={16} color="var(--accent-indigo)" />
-                    <span>Completed 1 Year Full Stack Internship at <strong>Eimple Labs</strong></span>
-                  </li>
-                </ul>
-              </div>
-            </Interactive3DTiltCard>
+                Quick Facts
+              </h4>
+              <ul
+                style={{
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                  fontSize: "14px",
+                  color: "var(--text-secondary)",
+                }}
+              >
+                <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <MapPin size={16} color="var(--accent-cyan)" />
+                  <span>Located in <strong>{personal.location}</strong> (Open to Relocation & Remote)</span>
+                </li>
+                <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <GraduationCap size={16} color="var(--accent-blue)" />
+                  <span>B.Tech CSE (2024–2027) & Diploma CSE with <strong>81.5%</strong></span>
+                </li>
+                <li style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <Server size={16} color="var(--accent-indigo)" />
+                  <span>Completed 1 Year Full Stack Internship at <strong>Eimple Labs</strong></span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

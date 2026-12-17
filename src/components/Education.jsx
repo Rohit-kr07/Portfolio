@@ -8,7 +8,6 @@ import {
   BookOpen
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const Education = () => {
   const { education } = portfolioData;
@@ -47,18 +46,18 @@ const Education = () => {
           }}
         >
           {education.map((item, index) => (
-            <Interactive3DTiltCard key={index} maxTilt={6}>
-              <div
-                className="glass-panel"
-                style={{
-                  padding: "32px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  borderLeft: index === 0 ? "4px solid var(--accent-cyan)" : "4px solid var(--accent-blue)",
-                  height: "100%",
-                }}
-              >
+            <div
+              key={index}
+              className="glass-panel glass-panel-hover"
+              style={{
+                padding: "32px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                borderLeft: index === 0 ? "4px solid var(--accent-cyan)" : "4px solid var(--accent-blue)",
+                height: "100%",
+              }}
+            >
                 <div
                   style={{
                     display: "flex",
@@ -149,7 +148,6 @@ const Education = () => {
                   {item.details}
                 </p>
               </div>
-            </Interactive3DTiltCard>
           ))}
         </div>
       </div>

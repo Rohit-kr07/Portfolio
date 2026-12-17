@@ -1,22 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { 
   ArrowRight, 
   Download, 
   Mail, 
-  Terminal,
   Sparkles,
-  Rotate3D,
   Zap,
   Code2
 } from "lucide-react";
 import { Github, Linkedin } from "./Icons";
 import { portfolioData } from "../data/portfolioData";
-import Hero3DVisual from "./Hero3DVisual";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const Hero = ({ onOpenResume }) => {
   const { personal, stats } = portfolioData;
-  const [heroView, setHeroView] = useState("3d"); // "3d" | "terminal"
 
   return (
     <section
@@ -175,7 +170,7 @@ const Hero = ({ onOpenResume }) => {
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Showcase & Developer Persona Terminal */}
+          {/* Right Column: Profile Image Showcase Card */}
           <div style={{ position: "relative" }}>
             {/* Ambient Radial Backlight Glow */}
             <div
@@ -193,7 +188,7 @@ const Hero = ({ onOpenResume }) => {
               }}
             />
 
-            {/* Card Container with Mode Switcher */}
+            {/* Profile Portrait Card */}
             <div
               className="glass-panel"
               style={{
@@ -201,176 +196,90 @@ const Hero = ({ onOpenResume }) => {
                 border: "1px solid var(--border-glow)",
                 position: "relative",
                 zIndex: 2,
+                padding: "16px",
               }}
             >
-              {/* Header Bar with View Toggle */}
               <div
                 style={{
-                  background: "var(--bg-surface-elevated)",
-                  padding: "10px 18px",
+                  position: "relative",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  background: "rgba(9, 13, 22, 0.85)",
+                  aspectRatio: "4 / 4.3",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
-                  borderBottom: "1px solid var(--border-subtle)",
+                  justifyContent: "center",
+                  border: "1px solid var(--border-subtle)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#ff5f56", display: "inline-block" }}></span>
-                  <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#ffbd2e", display: "inline-block" }}></span>
-                  <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#27c93f", display: "inline-block" }}></span>
-                </div>
+                <img
+                  src={`${process.env.PUBLIC_URL || ""}${personal.avatar}`}
+                  alt={personal.name}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center top",
+                    display: "block",
+                  }}
+                />
 
-                {/* View Switcher: 3D Core vs Terminal */}
+                {/* Subtle Bottom Overlay Bar */}
                 <div
                   style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    padding: "14px 16px",
+                    background: "linear-gradient(to top, rgba(9, 13, 22, 0.92) 0%, rgba(9, 13, 22, 0.5) 70%, transparent 100%)",
                     display: "flex",
                     alignItems: "center",
-                    gap: "4px",
-                    background: "rgba(0, 0, 0, 0.4)",
-                    padding: "3px 6px",
-                    borderRadius: "9999px",
-                    border: "1px solid var(--border-subtle)",
+                    justifyContent: "space-between",
+                    gap: "10px",
                   }}
                 >
-                  <button
-                    onClick={() => setHeroView("3d")}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      border: "none",
-                      borderRadius: "9999px",
-                      padding: "4px 10px",
-                      fontSize: "11px",
-                      fontFamily: "var(--font-mono)",
-                      cursor: "pointer",
-                      background: heroView === "3d" ? "var(--gradient-brand)" : "transparent",
-                      color: heroView === "3d" ? "#050b14" : "var(--text-muted)",
-                      fontWeight: 700,
-                      transition: "all 0.2s ease",
-                    }}
-                  >
-                    <Rotate3D size={12} />
-                    3D Interactive
-                  </button>
-
-                  <button
-                    onClick={() => setHeroView("terminal")}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      border: "none",
-                      borderRadius: "9999px",
-                      padding: "4px 10px",
-                      fontSize: "11px",
-                      fontFamily: "var(--font-mono)",
-                      cursor: "pointer",
-                      background: heroView === "terminal" ? "var(--gradient-brand)" : "transparent",
-                      color: heroView === "terminal" ? "#050b14" : "var(--text-muted)",
-                      fontWeight: 700,
-                      transition: "all 0.2s ease",
-                    }}
-                  >
-                    <Terminal size={12} />
-                    Terminal
-                  </button>
-                </div>
-
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "11px",
-                    color: "var(--accent-emerald)",
-                    background: "var(--accent-emerald-glow)",
-                    padding: "2px 7px",
-                    borderRadius: "4px",
-                  }}
-                >
-                  Active
-                </span>
-              </div>
-
-              {/* View Content: 3D Canvas vs Developer Terminal */}
-              {heroView === "3d" ? (
-                <div style={{ padding: "16px 10px 8px 10px", position: "relative" }}>
-                  <Hero3DVisual />
-                </div>
-              ) : (
-                <div
-                  style={{
-                    padding: "22px 24px",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "13px",
-                    lineHeight: "1.75",
-                    color: "var(--text-secondary)",
-                    backgroundColor: "rgba(9, 13, 22, 0.85)",
-                    overflowX: "auto",
-                    minHeight: "440px",
-                  }}
-                >
-                  <div style={{ marginBottom: "10px" }}>
-                    <span style={{ color: "var(--accent-cyan)" }}>$</span> curl -X GET https://api.rohitkumar.dev/v1/profile
-                  </div>
-
-                  <div style={{ color: "var(--text-muted)", fontStyle: "italic", marginBottom: "8px" }}>
-                    {"// Verified Payload: Academic & Internship Records"}
-                  </div>
-
                   <div>
-                    <span style={{ color: "#f43f5e" }}>&#123;</span>
-                    <div style={{ paddingLeft: "18px" }}>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"developer"</span>: <span style={{ color: "#a5f3fc" }}>"{personal.name}"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"role"</span>: <span style={{ color: "#a5f3fc" }}>"Full Stack Developer"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"currentEducation"</span>: <span style={{ color: "#fef08a" }}>"B.Tech CSE @ YBN University"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"internship"</span>: <span style={{ color: "#86efac" }}>"Eimple Labs (Full Stack)"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"stack"</span>: &#91;
-                        <span style={{ color: "#e2e8f0" }}>"React.js", "Node.js", "Express.js", "MSSQL", "Docker"</span>&#93;,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"recentProject"</span>: <span style={{ color: "#f472b6" }}>"ERP Web Application"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"apiDocTesting"</span>: <span style={{ color: "#fef08a" }}>"Swagger / OpenAPI"</span>,
-                      </div>
-                      <div>
-                        <span style={{ color: "#38bdf8" }}>"readyForHiring"</span>: <span style={{ color: "var(--accent-emerald)", fontWeight: 700 }}>true</span>
-                      </div>
-                    </div>
-                    <span style={{ color: "#f43f5e" }}>&#125;</span>
-                  </div>
-
-                  {/* Terminal Prompt */}
-                  <div style={{ marginTop: "18px", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ color: "var(--accent-emerald)" }}>➜</span>
-                    <span style={{ color: "var(--accent-cyan)" }}>projects</span>
-                    <span style={{ color: "var(--text-muted)" }}>git:(main)</span>
-                    <span
+                    <div
                       style={{
-                        width: "8px",
-                        height: "15px",
-                        background: "var(--accent-cyan)",
-                        display: "inline-block",
-                        animation: "pulseDot 1.2s infinite",
+                        fontFamily: "var(--font-display)",
+                        fontSize: "15px",
+                        fontWeight: 700,
+                        color: "#f8fafc",
                       }}
-                    />
+                    >
+                      {personal.name}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                        color: "var(--accent-cyan)",
+                      }}
+                    >
+                      Full Stack Developer
+                    </div>
                   </div>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "11px",
+                      color: "var(--accent-emerald)",
+                      background: "var(--accent-emerald-glow)",
+                      padding: "4px 10px",
+                      borderRadius: "9999px",
+                      border: "1px solid rgba(16, 185, 129, 0.3)",
+                    }}
+                  >
+                    Available
+                  </span>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 3D Tilt Quick Stats Grid Under Hero */}
+        {/* Quick Stats Grid Under Hero */}
         <div
           style={{
             display: "grid",
@@ -380,45 +289,44 @@ const Hero = ({ onOpenResume }) => {
           }}
         >
           {stats.map((stat, i) => (
-            <Interactive3DTiltCard key={i} maxTilt={10}>
-              <div
-                className="glass-panel"
-                style={{
-                  padding: "22px 24px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "6px",
-                  borderLeft: "3px solid var(--accent-cyan)",
-                  height: "100%",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "28px",
-                      fontWeight: 800,
-                      color: "var(--text-primary)",
-                      letterSpacing: "-0.5px",
-                    }}
-                  >
-                    {stat.value}
-                  </span>
-                  <Code2 size={18} color="var(--accent-cyan)" opacity={0.6} />
-                </div>
+            <div
+              key={i}
+              className="glass-panel glass-panel-hover"
+              style={{
+                padding: "22px 24px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                borderLeft: "3px solid var(--accent-cyan)",
+                height: "100%",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span
                   style={{
-                    fontSize: "13px",
-                    color: "var(--text-secondary)",
-                    fontFamily: "var(--font-mono)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
+                    fontFamily: "var(--font-display)",
+                    fontSize: "28px",
+                    fontWeight: 800,
+                    color: "var(--text-primary)",
+                    letterSpacing: "-0.5px",
                   }}
                 >
-                  {stat.label}
+                  {stat.value}
                 </span>
+                <Code2 size={18} color="var(--accent-cyan)" opacity={0.6} />
               </div>
-            </Interactive3DTiltCard>
+              <span
+                style={{
+                  fontSize: "13px",
+                  color: "var(--text-secondary)",
+                  fontFamily: "var(--font-mono)",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.5px",
+                }}
+              >
+                {stat.label}
+              </span>
+            </div>
           ))}
         </div>
       </div>

@@ -7,7 +7,6 @@ import {
   Sparkles 
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const Experience = () => {
   const { experience } = portfolioData;
@@ -39,16 +38,16 @@ const Experience = () => {
         <div style={{ position: "relative", maxWidth: "900px", margin: "0 auto" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
             {experience.map((exp, index) => (
-              <Interactive3DTiltCard key={index} maxTilt={6}>
-                <div
-                  className="glass-panel"
-                  style={{
-                    padding: "36px",
-                    position: "relative",
-                    borderLeft: "4px solid var(--accent-cyan)",
-                    height: "100%",
-                  }}
-                >
+              <div
+                key={index}
+                className="glass-panel glass-panel-hover"
+                style={{
+                  padding: "36px",
+                  position: "relative",
+                  borderLeft: "4px solid var(--accent-cyan)",
+                  height: "100%",
+                }}
+              >
                   {/* Header Meta Info */}
                   <div
                     style={{
@@ -214,7 +213,6 @@ const Experience = () => {
                     </div>
                   </div>
                 </div>
-              </Interactive3DTiltCard>
             ))}
           </div>
         </div>

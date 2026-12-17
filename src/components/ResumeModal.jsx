@@ -13,6 +13,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
 
   return (
     <div
+      className="resume-print-root"
       style={{
         position: "fixed",
         top: 0,
@@ -74,7 +75,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
                 borderRadius: "4px",
               }}
             >
-              PDF Printable
+              1-Page A4 Printable
             </span>
           </div>
 
@@ -90,20 +91,20 @@ const ResumeModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Printable Resume Document Body */}
-        <div style={{ padding: "36px 40px" }} id="printable-resume">
+        <div style={{ padding: "32px 36px" }} id="printable-resume">
           {/* Header */}
-          <div style={{ textAlign: "center", borderBottom: "2px solid var(--accent-cyan)", paddingBottom: "20px", marginBottom: "24px" }}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "32px", fontWeight: 800, color: "var(--text-primary)", marginBottom: "6px" }}>
+          <div className="resume-header" style={{ textAlign: "center", borderBottom: "2px solid var(--accent-cyan)", paddingBottom: "14px", marginBottom: "16px" }}>
+            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 800, color: "var(--text-primary)", marginBottom: "4px" }}>
               ROHIT KUMAR
             </h1>
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "14px", flexWrap: "wrap", fontSize: "14px", color: "var(--text-secondary)" }}>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "12px", flexWrap: "wrap", fontSize: "13px", color: "var(--text-secondary)" }}>
               <span>{personal.phone}</span>
               <span>•</span>
               <a href={`mailto:${personal.email}`} style={{ color: "var(--accent-cyan)", textDecoration: "none" }}>
                 {personal.email}
               </a>
             </div>
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "14px", flexWrap: "wrap", fontSize: "13px", color: "var(--text-muted)", marginTop: "6px", fontFamily: "var(--font-mono)" }}>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "12px", flexWrap: "wrap", fontSize: "12px", color: "var(--text-muted)", marginTop: "4px", fontFamily: "var(--font-mono)" }}>
               <a href={personal.linkedin} target="_blank" rel="noreferrer" style={{ color: "var(--accent-blue)", textDecoration: "none" }}>
                 LinkedIn: {personal.linkedin}
               </a>
@@ -115,41 +116,35 @@ const ResumeModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Objective */}
-          <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "8px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              OBJECTIVE
-            </h2>
-            <p style={{ fontSize: "14px", lineHeight: "1.7", color: "var(--text-secondary)" }}>
+          <div className="resume-section" style={{ marginBottom: "16px" }}>
+            <h2 className="resume-section-title">OBJECTIVE</h2>
+            <p style={{ fontSize: "13px", lineHeight: "1.55", color: "var(--text-secondary)" }}>
               {careerObjective}
             </p>
           </div>
 
           {/* Education */}
-          <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              EDUCATION
-            </h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div className="resume-section" style={{ marginBottom: "16px" }}>
+            <h2 className="resume-section-title">EDUCATION</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               {education.map((edu, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "8px" }}>
                   <div>
-                    <strong style={{ fontSize: "15px", color: "var(--text-primary)" }}>{edu.degree}</strong>
-                    <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>{edu.institution}, {edu.location}</div>
-                    {edu.score && <div style={{ fontSize: "13px", color: "var(--accent-emerald)", fontWeight: 600 }}>Percentage: {edu.score}</div>}
-                    {edu.status && !edu.score && <div style={{ fontSize: "13px", color: "var(--accent-cyan)", fontStyle: "italic" }}>{edu.status}</div>}
+                    <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>{edu.degree}</strong>
+                    <span style={{ fontSize: "13px", color: "var(--text-secondary)" }}> — {edu.institution}, {edu.location}</span>
+                    {edu.score && <div style={{ fontSize: "12px", color: "var(--accent-emerald)", fontWeight: 600 }}>Percentage: {edu.score}</div>}
+                    {edu.status && !edu.score && <div style={{ fontSize: "12px", color: "var(--accent-cyan)", fontStyle: "italic" }}>{edu.status}</div>}
                   </div>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "13px", color: "var(--text-muted)" }}>{edu.period}</span>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--text-muted)" }}>{edu.period}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Skills & Abilities */}
-          <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              SKILLS & ABILITIES
-            </h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
+          <div className="resume-section" style={{ marginBottom: "16px" }}>
+            <h2 className="resume-section-title">SKILLS &amp; ABILITIES</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", fontSize: "13px" }}>
               <div>
                 <strong style={{ color: "var(--text-primary)" }}>Programming Languages: </strong>
                 <span style={{ color: "var(--text-secondary)" }}>C, C++, Java, Python, JavaScript</span>
@@ -163,11 +158,11 @@ const ResumeModal = ({ isOpen, onClose }) => {
                 <span style={{ color: "var(--text-secondary)" }}>MySQL, MongoDB, MSSQL (Having project experience)</span>
               </div>
               <div>
-                <strong style={{ color: "var(--text-primary)" }}>Tools & Technologies: </strong>
+                <strong style={{ color: "var(--text-primary)" }}>Tools &amp; Technologies: </strong>
                 <span style={{ color: "var(--text-secondary)" }}>VS Code, IntelliJ, Git, GitHub, Figma, VirtualBox, Swagger</span>
               </div>
               <div>
-                <strong style={{ color: "var(--text-primary)" }}>DevOps & CI/CD: </strong>
+                <strong style={{ color: "var(--text-primary)" }}>DevOps &amp; CI/CD: </strong>
                 <span style={{ color: "var(--text-secondary)" }}>Docker, Jenkins</span>
               </div>
               <div>
@@ -178,21 +173,19 @@ const ResumeModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Experience */}
-          <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              EXPERIENCE
-            </h2>
+          <div className="resume-section" style={{ marginBottom: "16px" }}>
+            <h2 className="resume-section-title">EXPERIENCE</h2>
             {experience.map((exp, i) => (
-              <div key={i} style={{ marginBottom: "16px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", marginBottom: "6px" }}>
-                  <strong style={{ fontSize: "15px", color: "var(--text-primary)" }}>
+              <div key={i} style={{ marginBottom: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", marginBottom: "4px" }}>
+                  <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>
                     {exp.role} — {exp.company}
                   </strong>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "13px", color: "var(--text-muted)" }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--text-muted)" }}>
                     [ {exp.duration} ]
                   </span>
                 </div>
-                <ul style={{ paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px", color: "var(--text-secondary)", fontSize: "13.5px" }}>
+                <ul style={{ paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "3px", color: "var(--text-secondary)", fontSize: "12.5px", lineHeight: "1.45" }}>
                   {exp.highlights.map((h, hIdx) => (
                     <li key={hIdx}>{h}</li>
                   ))}
@@ -202,21 +195,19 @@ const ResumeModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Projects */}
-          <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              PROJECTS
-            </h2>
+          <div className="resume-section" style={{ marginBottom: "16px" }}>
+            <h2 className="resume-section-title">PROJECTS</h2>
             {projects.map((proj, i) => (
-              <div key={i} style={{ marginBottom: "16px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", marginBottom: "6px" }}>
-                  <strong style={{ fontSize: "15px", color: "var(--text-primary)" }}>
+              <div key={i} style={{ marginBottom: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", marginBottom: "4px" }}>
+                  <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>
                     {proj.title}
                   </strong>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "13px", color: "var(--text-muted)" }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--text-muted)" }}>
                     [ {proj.date} ]
                   </span>
                 </div>
-                <ul style={{ paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px", color: "var(--text-secondary)", fontSize: "13.5px" }}>
+                <ul style={{ paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "3px", color: "var(--text-secondary)", fontSize: "12.5px", lineHeight: "1.45" }}>
                   {proj.keyFeatures.map((kf, kfIdx) => (
                     <li key={kfIdx}>{kf}</li>
                   ))}
@@ -226,11 +217,9 @@ const ResumeModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Extra-Curricular */}
-          <div>
-            <h2 style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 700, letterSpacing: "1px", color: "var(--accent-cyan)", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "4px" }}>
-              EXTRA-CURRICULAR ACTIVITIES
-            </h2>
-            <ul style={{ paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px", color: "var(--text-secondary)", fontSize: "13.5px" }}>
+          <div className="resume-section">
+            <h2 className="resume-section-title">EXTRA-CURRICULAR ACTIVITIES</h2>
+            <ul style={{ paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "3px", color: "var(--text-secondary)", fontSize: "12.5px", lineHeight: "1.45" }}>
               <li>Participated in cricket and volleyball tournaments. [ January 2026 ]</li>
               <li>Contributed to team activities and event organization. [ September 2025 ]</li>
             </ul>
@@ -238,26 +227,113 @@ const ResumeModal = ({ isOpen, onClose }) => {
         </div>
       </div>
 
-      {/* Print Specific CSS */}
+      {/* Screen + 1-Page A4 Print Styles */}
       <style>{`
+        .resume-section-title {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          color: var(--accent-cyan);
+          text-transform: uppercase;
+          margin-bottom: 8px;
+          border-bottom: 1px solid var(--border-subtle);
+          padding-bottom: 3px;
+        }
+
+        @page {
+          size: A4 portrait;
+          margin: 10mm 12mm;
+        }
+
         @media print {
-          body * {
-            visibility: hidden;
+          html, body {
+            height: auto !important;
+            min-height: 0 !important;
+            background: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
           }
-          #printable-resume, #printable-resume * {
-            visibility: visible;
+
+          .portfolio-app > *:not(.resume-print-root) {
+            display: none !important;
           }
-          #printable-resume {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            background: #fff !important;
-            color: #000 !important;
-            padding: 20px !important;
+
+          .resume-print-root {
+            position: static !important;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
           }
+
+          .resume-modal-content {
+            max-height: none !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            overflow: visible !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+            border-radius: 0 !important;
+          }
+
           .no-print {
             display: none !important;
+          }
+
+          #printable-resume {
+            padding: 0 !important;
+            background: #ffffff !important;
+            color: #111827 !important;
+          }
+
+          #printable-resume h1 {
+            font-size: 22px !important;
+            color: #0f172a !important;
+            margin-bottom: 3px !important;
+          }
+
+          #printable-resume .resume-header {
+            border-bottom: 1.5px solid #0f172a !important;
+            padding-bottom: 10px !important;
+            margin-bottom: 10px !important;
+          }
+
+          #printable-resume .resume-section {
+            margin-bottom: 10px !important;
+            break-inside: avoid;
+          }
+
+          #printable-resume .resume-section-title {
+            font-size: 11.5px !important;
+            color: #0f172a !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            margin-bottom: 5px !important;
+            padding-bottom: 2px !important;
+          }
+
+          #printable-resume p,
+          #printable-resume li,
+          #printable-resume span,
+          #printable-resume div {
+            color: #1f2937 !important;
+            font-size: 11px !important;
+            line-height: 1.38 !important;
+          }
+
+          #printable-resume strong {
+            color: #0f172a !important;
+            font-size: 11.5px !important;
+          }
+
+          #printable-resume a {
+            color: #0369a1 !important;
           }
         }
       `}</style>

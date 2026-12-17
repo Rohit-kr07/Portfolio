@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { Github } from "./Icons";
 import { portfolioData } from "../data/portfolioData";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const Projects = () => {
   const { projects } = portfolioData;
@@ -86,16 +85,15 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* Flagship Project Card with 3D Tilt */}
-        <Interactive3DTiltCard maxTilt={5} scale={1.01}>
-          <div
-            className="glass-panel"
-            style={{
-              overflow: "hidden",
-              border: "1px solid var(--border-glow)",
-              boxShadow: "0 20px 40px -15px rgba(0, 229, 255, 0.15)",
-            }}
-          >
+        {/* Flagship Project Card */}
+        <div
+          className="glass-panel"
+          style={{
+            overflow: "hidden",
+            border: "1px solid var(--border-glow)",
+            boxShadow: "0 20px 40px -15px rgba(0, 229, 255, 0.15)",
+          }}
+        >
             {/* Card Top Banner / Meta */}
             <div
               style={{
@@ -407,89 +405,85 @@ const Projects = () => {
                       marginBottom: "28px",
                     }}
                   >
-                    <Interactive3DTiltCard maxTilt={8}>
-                      <div
-                        style={{
-                          background: "var(--bg-surface)",
-                          padding: "24px",
-                          borderRadius: "var(--radius-md)",
-                          border: "1px solid var(--border-subtle)",
-                          textAlign: "center",
-                          height: "100%",
-                        }}
-                      >
-                        <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>💻</span>
-                        <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
-                          React UI Client
-                        </h5>
-                        <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-                          Reusable view components, Axios/Fetch REST requests, and interactive user state.
-                        </p>
-                      </div>
-                    </Interactive3DTiltCard>
+                    <div
+                      className="glass-panel-hover"
+                      style={{
+                        background: "var(--bg-surface)",
+                        padding: "24px",
+                        borderRadius: "var(--radius-md)",
+                        border: "1px solid var(--border-subtle)",
+                        textAlign: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>💻</span>
+                      <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
+                        React UI Client
+                      </h5>
+                      <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                        Reusable view components, Axios/Fetch REST requests, and interactive user state.
+                      </p>
+                    </div>
 
-                    <Interactive3DTiltCard maxTilt={8}>
-                      <div
-                        style={{
-                          background: "var(--bg-surface)",
-                          padding: "24px",
-                          borderRadius: "var(--radius-md)",
-                          border: "1px solid var(--border-subtle)",
-                          textAlign: "center",
-                          height: "100%",
-                        }}
-                      >
-                        <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>⚡</span>
-                        <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
-                          Express API Gateway
-                        </h5>
-                        <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-                          Routing middleware, request authentication, validation, and JSON formatting.
-                        </p>
-                      </div>
-                    </Interactive3DTiltCard>
+                    <div
+                      className="glass-panel-hover"
+                      style={{
+                        background: "var(--bg-surface)",
+                        padding: "24px",
+                        borderRadius: "var(--radius-md)",
+                        border: "1px solid var(--border-subtle)",
+                        textAlign: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>⚡</span>
+                      <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
+                        Express API Gateway
+                      </h5>
+                      <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                        Routing middleware, request authentication, validation, and JSON formatting.
+                      </p>
+                    </div>
 
-                    <Interactive3DTiltCard maxTilt={8}>
-                      <div
-                        style={{
-                          background: "var(--bg-surface)",
-                          padding: "24px",
-                          borderRadius: "var(--radius-md)",
-                          border: "1px solid var(--border-subtle)",
-                          textAlign: "center",
-                          height: "100%",
-                        }}
-                      >
-                        <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>🗄️</span>
-                        <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
-                          Relational Database
-                        </h5>
-                        <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-                          MSSQL / MySQL relational tables with foreign keys and transactional operations.
-                        </p>
-                      </div>
-                    </Interactive3DTiltCard>
+                    <div
+                      className="glass-panel-hover"
+                      style={{
+                        background: "var(--bg-surface)",
+                        padding: "24px",
+                        borderRadius: "var(--radius-md)",
+                        border: "1px solid var(--border-subtle)",
+                        textAlign: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>🗄️</span>
+                      <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
+                        Relational Database
+                      </h5>
+                      <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                        MSSQL / MySQL relational tables with foreign keys and transactional operations.
+                      </p>
+                    </div>
 
-                    <Interactive3DTiltCard maxTilt={8}>
-                      <div
-                        style={{
-                          background: "var(--bg-surface)",
-                          padding: "24px",
-                          borderRadius: "var(--radius-md)",
-                          border: "1px solid var(--border-subtle)",
-                          textAlign: "center",
-                          height: "100%",
-                        }}
-                      >
-                        <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>📑</span>
-                        <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
-                          Swagger OpenAPI
-                        </h5>
-                        <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-                          Contract-first API documentation for developer testing and endpoint verification.
-                        </p>
-                      </div>
-                    </Interactive3DTiltCard>
+                    <div
+                      className="glass-panel-hover"
+                      style={{
+                        background: "var(--bg-surface)",
+                        padding: "24px",
+                        borderRadius: "var(--radius-md)",
+                        border: "1px solid var(--border-subtle)",
+                        textAlign: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <span style={{ fontSize: "28px", display: "block", marginBottom: "10px" }}>📑</span>
+                      <h5 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)", marginBottom: "4px" }}>
+                        Swagger OpenAPI
+                      </h5>
+                      <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                        Contract-first API documentation for developer testing and endpoint verification.
+                      </p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -607,7 +601,6 @@ const Projects = () => {
               )}
             </div>
           </div>
-        </Interactive3DTiltCard>
       </div>
 
       <style>{`

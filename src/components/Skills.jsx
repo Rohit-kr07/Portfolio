@@ -1,24 +1,20 @@
 import React, { useState } from "react";
-import { 
-  Code2, 
-  Layout, 
-  Server, 
-  Database, 
-  GitBranch, 
+import {
+  Code2,
+  Layout,
+  Server,
+  Database,
+  GitBranch,
   Sparkles,
   Layers,
   Cpu,
-  CheckCircle,
-  FileCode,
-  Orbit
+  CheckCircle2,
+  FileCode
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import Interactive3DTechOrbit from "./Interactive3DTechOrbit";
-import Interactive3DTiltCard from "./Interactive3DTiltCard";
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState("all");
-  const [viewMode, setViewMode] = useState("orbit"); // "orbit" | "matrix"
   const { skills } = portfolioData;
 
   const categories = [
@@ -31,6 +27,128 @@ const Skills = () => {
     { id: "tools", label: "Tools", icon: <GitBranch size={15} /> },
   ];
 
+  const languageRoles = {
+    JavaScript: "Full Stack Web",
+    Python: "Scripting & Logic",
+    Java: "OOP & Backend",
+    "C++": "DSA & Systems",
+    C: "Core Programming",
+  };
+
+  const renderCategoryHeader = (icon, title, count, accentColor) => (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "12px",
+        marginBottom: "18px",
+        paddingBottom: "10px",
+        borderBottom: "1px solid var(--border-subtle)",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div
+          style={{
+            width: "34px",
+            height: "34px",
+            borderRadius: "10px",
+            background: "var(--bg-surface-elevated)",
+            border: "1px solid var(--border-subtle)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: accentColor,
+          }}
+        >
+          {icon}
+        </div>
+        <h3
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "20px",
+            fontWeight: 700,
+            color: "var(--text-primary)",
+          }}
+        >
+          {title}
+        </h3>
+      </div>
+
+      <span
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "11px",
+          color: "var(--text-muted)",
+          background: "var(--bg-surface)",
+          padding: "4px 10px",
+          borderRadius: "var(--radius-full)",
+          border: "1px solid var(--border-subtle)",
+        }}
+      >
+        {count} {count === 1 ? "Technology" : "Technologies"}
+      </span>
+    </div>
+  );
+
+  const renderSkillCard = (skill, index, accentColor, badgeText) => (
+    <div
+      key={index}
+      className="glass-panel glass-panel-hover"
+      style={{
+        padding: "24px",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        gap: "12px",
+        borderTop: `2px solid ${accentColor}`,
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <span
+            style={{
+              width: "8px",
+              height: "8px",
+              borderRadius: "50%",
+              background: accentColor,
+              boxShadow: `0 0 10px ${accentColor}`,
+              flexShrink: 0,
+            }}
+          />
+          <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)" }}>
+            {skill.name}
+          </span>
+        </div>
+
+        {badgeText ? (
+          <span
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "11px",
+              color: "var(--accent-emerald)",
+              background: "var(--accent-emerald-glow)",
+              padding: "3px 8px",
+              borderRadius: "var(--radius-full)",
+              border: "1px solid rgba(16, 185, 129, 0.25)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {badgeText}
+          </span>
+        ) : (
+          <CheckCircle2 size={16} color={accentColor} style={{ flexShrink: 0, opacity: 0.85 }} />
+        )}
+      </div>
+
+      <p style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: 1.55 }}>
+        {skill.desc}
+      </p>
+    </div>
+  );
+
   return (
     <section
       id="skills"
@@ -41,82 +159,18 @@ const Skills = () => {
     >
       <div className="container">
         {/* Section Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "20px", marginBottom: "40px" }}>
-          <div>
-            <span className="section-badge">
-              <Sparkles size={14} />
-              02. TECHNICAL ARSENAL
-            </span>
-            <h2 className="section-title">
-              Skills & Interactive Tech Universe
-            </h2>
-            <p className="section-subtitle">
-              Interactive 3D constellation and verified breakdown across full-stack engineering, database systems, and DevOps pipelines.
-            </p>
-          </div>
-
-          {/* Mode Switcher */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              background: "var(--bg-card)",
-              border: "1px solid var(--border-subtle)",
-              padding: "4px 8px",
-              borderRadius: "9999px",
-            }}
-          >
-            <button
-              onClick={() => setViewMode("orbit")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "6px 14px",
-                borderRadius: "9999px",
-                fontSize: "13px",
-                fontWeight: 600,
-                cursor: "pointer",
-                border: "none",
-                background: viewMode === "orbit" ? "var(--gradient-brand)" : "transparent",
-                color: viewMode === "orbit" ? "#050b14" : "var(--text-muted)",
-                transition: "all 0.2s ease",
-              }}
-            >
-              <Orbit size={14} />
-              3D Constellation
-            </button>
-
-            <button
-              onClick={() => setViewMode("matrix")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "6px 14px",
-                borderRadius: "9999px",
-                fontSize: "13px",
-                fontWeight: 600,
-                cursor: "pointer",
-                border: "none",
-                background: viewMode === "matrix" ? "var(--gradient-brand)" : "transparent",
-                color: viewMode === "matrix" ? "#050b14" : "var(--text-muted)",
-                transition: "all 0.2s ease",
-              }}
-            >
-              <Layers size={14} />
-              Detailed Matrix
-            </button>
-          </div>
+        <div style={{ marginBottom: "36px" }}>
+          <span className="section-badge">
+            <Sparkles size={14} />
+            02. TECHNICAL ARSENAL
+          </span>
+          <h2 className="section-title">
+            Skills &amp; Modern Technologies
+          </h2>
+          <p className="section-subtitle">
+            Verified full-stack engineering stack across frontend interfaces, backend APIs, relational &amp; NoSQL databases, and DevOps tooling.
+          </p>
         </div>
-
-        {/* 3D Tech Orbit Component */}
-        {viewMode === "orbit" && (
-          <div style={{ marginBottom: "50px" }}>
-            <Interactive3DTechOrbit />
-          </div>
-        )}
 
         {/* Category Filters */}
         <div
@@ -125,7 +179,7 @@ const Skills = () => {
             alignItems: "center",
             gap: "8px",
             flexWrap: "wrap",
-            marginBottom: "35px",
+            marginBottom: "40px",
           }}
         >
           {categories.map((cat) => {
@@ -138,7 +192,7 @@ const Skills = () => {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "8px",
-                  padding: "8px 16px",
+                  padding: "9px 18px",
                   borderRadius: "var(--radius-full)",
                   fontSize: "13px",
                   fontWeight: 600,
@@ -161,17 +215,12 @@ const Skills = () => {
           })}
         </div>
 
-        {/* Skill Grids with 3D Tilt */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
+        {/* Skill Grids */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "42px" }}>
           {/* Frontend Section */}
           {(activeTab === "all" || activeTab === "frontend") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <Layout size={20} color="var(--accent-cyan)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Frontend Architecture
-                </h3>
-              </div>
+              {renderCategoryHeader(<Layout size={18} />, "Frontend Architecture", skills.frontend.length, "var(--accent-cyan)")}
               <div
                 style={{
                   display: "grid",
@@ -179,27 +228,9 @@ const Skills = () => {
                   gap: "20px",
                 }}
               >
-                {skills.frontend.map((skill, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div className="glass-panel" style={{ padding: "22px", height: "100%" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)" }}>{skill.name}</span>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-cyan)" }}>{skill.level}%</span>
-                      </div>
-                      <div style={{ width: "100%", height: "6px", background: "var(--bg-surface-elevated)", borderRadius: "3px", overflow: "hidden", marginBottom: "12px" }}>
-                        <div
-                          style={{
-                            width: `${skill.level}%`,
-                            height: "100%",
-                            background: "var(--gradient-brand)",
-                            borderRadius: "3px",
-                          }}
-                        />
-                      </div>
-                      <p style={{ fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.5 }}>{skill.desc}</p>
-                    </div>
-                  </Interactive3DTiltCard>
-                ))}
+                {skills.frontend.map((skill, index) =>
+                  renderSkillCard(skill, index, "var(--accent-cyan)")
+                )}
               </div>
             </div>
           )}
@@ -207,12 +238,7 @@ const Skills = () => {
           {/* Backend Section */}
           {(activeTab === "all" || activeTab === "backend") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <Server size={20} color="var(--accent-blue)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Backend Engineering & APIs
-                </h3>
-              </div>
+              {renderCategoryHeader(<Server size={18} />, "Backend Engineering & APIs", skills.backend.length, "var(--accent-blue)")}
               <div
                 style={{
                   display: "grid",
@@ -220,27 +246,9 @@ const Skills = () => {
                   gap: "20px",
                 }}
               >
-                {skills.backend.map((skill, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div className="glass-panel" style={{ padding: "22px", height: "100%" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)" }}>{skill.name}</span>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-blue)" }}>{skill.level}%</span>
-                      </div>
-                      <div style={{ width: "100%", height: "6px", background: "var(--bg-surface-elevated)", borderRadius: "3px", overflow: "hidden", marginBottom: "12px" }}>
-                        <div
-                          style={{
-                            width: `${skill.level}%`,
-                            height: "100%",
-                            background: "linear-gradient(90deg, #38bdf8, #6366f1)",
-                            borderRadius: "3px",
-                          }}
-                        />
-                      </div>
-                      <p style={{ fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.5 }}>{skill.desc}</p>
-                    </div>
-                  </Interactive3DTiltCard>
-                ))}
+                {skills.backend.map((skill, index) =>
+                  renderSkillCard(skill, index, "var(--accent-blue)")
+                )}
               </div>
             </div>
           )}
@@ -248,12 +256,7 @@ const Skills = () => {
           {/* Databases Section */}
           {(activeTab === "all" || activeTab === "databases") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <Database size={20} color="var(--accent-indigo)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Databases & Data Handling
-                </h3>
-              </div>
+              {renderCategoryHeader(<Database size={18} />, "Databases & Data Handling", skills.databases.length, "var(--accent-indigo)")}
               <div
                 style={{
                   display: "grid",
@@ -261,33 +264,14 @@ const Skills = () => {
                   gap: "20px",
                 }}
               >
-                {skills.databases.map((skill, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div className="glass-panel" style={{ padding: "22px", height: "100%" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)" }}>{skill.name}</span>
-                        {skill.name === "MSSQL" ? (
-                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--accent-emerald)", background: "var(--accent-emerald-glow)", padding: "2px 8px", borderRadius: "4px" }}>
-                            Project Exp
-                          </span>
-                        ) : (
-                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-indigo)" }}>{skill.level}%</span>
-                        )}
-                      </div>
-                      <div style={{ width: "100%", height: "6px", background: "var(--bg-surface-elevated)", borderRadius: "3px", overflow: "hidden", marginBottom: "12px" }}>
-                        <div
-                          style={{
-                            width: `${skill.level}%`,
-                            height: "100%",
-                            background: "linear-gradient(90deg, #6366f1, #8b5cf6)",
-                            borderRadius: "3px",
-                          }}
-                        />
-                      </div>
-                      <p style={{ fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.5 }}>{skill.desc}</p>
-                    </div>
-                  </Interactive3DTiltCard>
-                ))}
+                {skills.databases.map((skill, index) =>
+                  renderSkillCard(
+                    skill,
+                    index,
+                    "var(--accent-indigo)",
+                    skill.name === "MSSQL" ? "Project Exp" : null
+                  )
+                )}
               </div>
             </div>
           )}
@@ -295,12 +279,7 @@ const Skills = () => {
           {/* DevOps & CI/CD */}
           {(activeTab === "all" || activeTab === "devops") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <Cpu size={20} color="var(--accent-emerald)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  DevOps & Continuous Integration
-                </h3>
-              </div>
+              {renderCategoryHeader(<Cpu size={18} />, "DevOps & Continuous Integration", skills.devops.length, "var(--accent-emerald)")}
               <div
                 style={{
                   display: "grid",
@@ -308,27 +287,9 @@ const Skills = () => {
                   gap: "20px",
                 }}
               >
-                {skills.devops.map((skill, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div className="glass-panel" style={{ padding: "22px", height: "100%" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-primary)" }}>{skill.name}</span>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-emerald)" }}>{skill.level}%</span>
-                      </div>
-                      <div style={{ width: "100%", height: "6px", background: "var(--bg-surface-elevated)", borderRadius: "3px", overflow: "hidden", marginBottom: "12px" }}>
-                        <div
-                          style={{
-                            width: `${skill.level}%`,
-                            height: "100%",
-                            background: "linear-gradient(90deg, #10b981, #06b6d4)",
-                            borderRadius: "3px",
-                          }}
-                        />
-                      </div>
-                      <p style={{ fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.5 }}>{skill.desc}</p>
-                    </div>
-                  </Interactive3DTiltCard>
-                ))}
+                {skills.devops.map((skill, index) =>
+                  renderSkillCard(skill, index, "var(--accent-emerald)")
+                )}
               </div>
             </div>
           )}
@@ -336,40 +297,62 @@ const Skills = () => {
           {/* Programming Languages */}
           {(activeTab === "all" || activeTab === "languages") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <Code2 size={20} color="var(--accent-purple)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Programming Languages
-                </h3>
-              </div>
+              {renderCategoryHeader(<Code2 size={18} />, "Programming Languages", skills.languages.length, "var(--accent-purple)")}
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-                  gap: "16px",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                  gap: "18px",
                 }}
               >
                 {skills.languages.map((lang, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div
-                      className="glass-panel"
-                      style={{
-                        padding: "18px 20px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        height: "100%",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <div
+                    key={index}
+                    className="glass-panel glass-panel-hover"
+                    style={{
+                      padding: "22px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "12px",
+                      height: "100%",
+                      borderTop: "2px solid var(--accent-purple)",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                      <div
+                        style={{
+                          width: "38px",
+                          height: "38px",
+                          borderRadius: "10px",
+                          background: "var(--bg-surface-elevated)",
+                          border: "1px solid var(--border-subtle)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
                         <FileCode size={18} color="var(--accent-purple)" />
-                        <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-primary)" }}>{lang.name}</span>
                       </div>
-                      <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--text-muted)" }}>
-                        {lang.level}%
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "11px",
+                          color: "var(--text-muted)",
+                          background: "var(--bg-surface-elevated)",
+                          padding: "4px 10px",
+                          borderRadius: "var(--radius-full)",
+                          border: "1px solid var(--border-subtle)",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {languageRoles[lang.name] || "Language"}
                       </span>
                     </div>
-                  </Interactive3DTiltCard>
+
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, color: "var(--text-primary)" }}>
+                      {lang.name}
+                    </span>
+                  </div>
                 ))}
               </div>
             </div>
@@ -378,12 +361,7 @@ const Skills = () => {
           {/* Tools & Workflow */}
           {(activeTab === "all" || activeTab === "tools") && (
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                <GitBranch size={20} color="var(--accent-cyan)" />
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Tools & Development Ecosystem
-                </h3>
-              </div>
+              {renderCategoryHeader(<GitBranch size={18} />, "Tools & Development Ecosystem", skills.tools.length, "var(--accent-cyan)")}
               <div
                 style={{
                   display: "grid",
@@ -391,17 +369,9 @@ const Skills = () => {
                   gap: "20px",
                 }}
               >
-                {skills.tools.map((tool, index) => (
-                  <Interactive3DTiltCard key={index} maxTilt={8}>
-                    <div className="glass-panel" style={{ padding: "20px", height: "100%" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-primary)" }}>{tool.name}</span>
-                        <CheckCircle size={15} color="var(--accent-cyan)" />
-                      </div>
-                      <p style={{ fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.5 }}>{tool.desc}</p>
-                    </div>
-                  </Interactive3DTiltCard>
-                ))}
+                {skills.tools.map((tool, index) =>
+                  renderSkillCard(tool, index, "var(--accent-cyan)")
+                )}
               </div>
             </div>
           )}
